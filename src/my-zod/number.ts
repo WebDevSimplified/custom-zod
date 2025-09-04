@@ -46,7 +46,7 @@ class MyZodNumber extends MyZodType<number> {
 
   positive() {
     this.validators.push(ctx => {
-      if (ctx.value >= 0) return true
+      if (ctx.value > 0) return true
 
       ctx.issues.push({ path: [], message: "Number must be positive" })
 

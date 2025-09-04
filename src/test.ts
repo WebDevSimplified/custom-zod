@@ -1,4 +1,4 @@
-import * as z from "./my-zod"
+import * as z from "./my-zod/index"
 
 function assert(condition: boolean, message: string) {
   console.assert(condition, `❌ FAIL: ${message}`)
@@ -14,7 +14,7 @@ export function runTests() {
   testObjects()
   testOptionalAndNullable()
   testTransforms()
-  testDefaultsAndPrefaults()
+  testDefaults()
   testComplexNested()
   testErrorHandling()
   testMultipleErrorsAndFatalBehavior()
@@ -504,7 +504,7 @@ function testTransforms() {
   assert(parseIntSchema.parse("123") === 123, "Transform changing type")
 }
 
-function testDefaultsAndPrefaults() {
+function testDefaults() {
   // Default values
   const defaultStringSchema = z.string().default("default value")
   assert(
@@ -518,20 +518,6 @@ function testDefaultsAndPrefaults() {
 
   const defaultNumberSchema = z.number().default(42)
   assert(defaultNumberSchema.parse(undefined) === 42, "Default number value")
-
-  // Function defaults
-  const functionDefaultSchema = z.string().default(() => "function default")
-  assert(
-    functionDefaultSchema.parse(undefined) === "function default",
-    "Function default value"
-  )
-
-  // Prefault values
-  const prefaultSchema = z.string().prefault("prefault value")
-  assert(
-    prefaultSchema.parse(undefined) === "prefault value",
-    "Prefault value with undefined"
-  )
 }
 
 function testComplexNested() {

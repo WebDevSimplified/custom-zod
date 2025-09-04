@@ -1,6 +1,5 @@
-import type { infer as myZodInfer } from "zod"
 import { MyZodError } from "./error"
-import type { ParseContext } from "./types"
+import type { ParseContext, infer as myZodInfer } from "./types"
 
 export abstract class MyZodType<T> {
   protected validators: Array<(ctx: ParseContext<T>) => boolean> = []
